@@ -2,57 +2,53 @@
 
 ## 摘要
 
-心电信号（electrocardiogram, ECG）是评估心脏电生理活动、识别心律失常及辅助诊断心血管疾病的重要生物医学信号。然而，体表采集的 ECG 信号幅值通常仅为毫伏量级，易受到工频电磁干扰、肌电噪声、基线漂移以及电极极化电位波动等多源噪声影响，导致 P 波、QRS 复合波和 T 波等关键形态特征发生畸变。本文以 PTB 诊断数据库中的心电数据为对象，基于 MATLAB 平台构建了完整的心电信号处理流程，包括原始数据读取、频谱分析、IIR 陷波与带通零相位滤波、小波阈值去噪、Pan-Tompkins R 峰检测以及心率变异性（heart rate variability, HRV）时域指标计算。实验采用 50 Hz 陷波器抑制工频干扰，采用 0.5-40 Hz 巴特沃斯带通滤波器消除基线漂移与高频噪声，并通过 `filtfilt` 双向滤波避免 IIR 滤波引起的群延迟。进一步地，利用 db5 小波进行多尺度分解与软阈值收缩，实现对非平稳噪声的有效抑制。基于检测到的 R 峰序列计算得到平均心率为 48.00 BPM，平均 RR 间期为 1279.55 ms，SDNN 为 228.20 ms，RMSSD 为 362.06 ms，变异系数为 17.83%。结果表明，该信号表现出明显的心动过缓特征，并伴随较高的节律离散性，提示存在心律不齐倾向。本实验验证了数字滤波、小波分析与时域特征提取方法在生物医学信号处理中的工程适用性。
+心电信号（electrocardiogram, ECG）是反映心脏电生理活动的重要生物医学信号，也是心律失常识别与心血管疾病辅助诊断的重要依据。由于体表 ECG 信号幅值通常仅为毫伏量级，且有效频率成分主要集中于低频范围，实际采集过程中容易受到工频电磁干扰、基线漂移、肌电噪声和电极极化电位波动等多源噪声影响。上述干扰会造成 P 波、QRS 复合波和 T 波等关键波形成分失真，进而影响 R 峰定位、RR 间期计算和心率变异性分析的准确性。
 
-**关键词：** 心电信号；数字滤波；零相位滤波；小波去噪；Pan-Tompkins 算法；R 峰检测；心率变异性
+本实验基于 MATLAB 平台，以 PTB 诊断数据库中的心电数据为处理对象，构建了完整的 ECG 信号处理流程。实验首先利用快速傅里叶变换分析原始信号频谱特征，识别 50 Hz 工频干扰、低频基线漂移和高频随机噪声；随后设计 50 Hz IIR 陷波器和 0.5-40 Hz 巴特沃斯带通滤波器，并采用零相位双向滤波方法抑制相位畸变；进一步利用 db5 小波多尺度分解与软阈值收缩方法实现非平稳噪声去除。在信号净化基础上，实验参考 Pan-Tompkins 算法思想完成 R 峰自动检测，并计算 RR 间期、平均心率、SDNN、RMSSD 和变异系数等 HRV 时域指标。结果显示，该数据段平均心率为 48.00 BPM，平均 RR 间期为 1279.55 ms，SDNN 为 228.20 ms，RMSSD 为 362.06 ms，变异系数为 17.83%，提示信号片段具有明显心动过缓特征，并伴随较高节律变异性。本实验验证了数字滤波、小波去噪和自动化峰值检测在生物医学信号处理中的工程应用价值。
+
+**关键词：** 心电信号；数字滤波；零相位滤波；小波去噪；R 峰检测；心率变异性
 
 ## Abstract
 
-Electrocardiogram (ECG) signals provide essential information for evaluating cardiac electrophysiological activity, detecting arrhythmias, and supporting cardiovascular diagnosis. Nevertheless, surface ECG recordings are typically weak millivolt-level bioelectrical signals and are highly susceptible to power-line interference, electromyographic noise, baseline wander, and electrode polarization artifacts. These disturbances may distort key waveform components, including P waves, QRS complexes, and T waves. In this experiment, ECG data from the PTB Diagnostic ECG Database were processed in MATLAB through a complete workflow involving data extraction, spectral analysis, IIR notch and band-pass zero-phase filtering, wavelet threshold denoising, Pan-Tompkins-based R-peak detection, and time-domain heart rate variability (HRV) analysis. A 50 Hz notch filter was used to suppress power-line interference, while a 0.5-40 Hz Butterworth band-pass filter was applied to remove baseline wander and high-frequency noise. Forward-backward filtering with `filtfilt` was adopted to eliminate phase distortion introduced by conventional one-pass IIR filtering. In addition, db5 wavelet decomposition and soft-threshold shrinkage were employed for multiscale denoising of nonstationary noise components. Based on the detected R-peak sequence, the mean heart rate was 48.00 BPM, the mean RR interval was 1279.55 ms, SDNN was 228.20 ms, RMSSD was 362.06 ms, and the coefficient of variation was 17.83%. These results indicate apparent bradycardia and substantial rhythm irregularity, suggesting a tendency toward arrhythmia. The experiment demonstrates the practical value of digital filtering, wavelet analysis, and time-domain feature extraction in biomedical signal processing.
+Electrocardiogram (ECG) signals are essential biomedical signals for evaluating cardiac electrophysiological activity and supporting the diagnosis of arrhythmias and cardiovascular diseases. Surface ECG recordings are weak millivolt-level signals whose effective spectral components are mainly concentrated in the low-frequency range. In practical acquisition environments, ECG signals are susceptible to power-line interference, baseline wander, electromyographic noise, and electrode polarization artifacts. These disturbances may distort key waveform components, including P waves, QRS complexes, and T waves, thereby affecting R-peak localization, RR interval estimation, and heart rate variability (HRV) analysis.
 
-**Keywords:** ECG; digital filtering; zero-phase filtering; wavelet denoising; Pan-Tompkins algorithm; R-peak detection; heart rate variability
+In this experiment, ECG data from the PTB Diagnostic ECG Database were processed using MATLAB. A complete workflow was established, including spectral analysis, IIR notch filtering, Butterworth band-pass filtering, zero-phase forward-backward filtering, wavelet threshold denoising, Pan-Tompkins-based R-peak detection, and time-domain HRV feature extraction. Fast Fourier transform was first used to identify major noise components, including 50 Hz power-line interference, low-frequency baseline wander, and high-frequency random noise. A 50 Hz IIR notch filter and a 0.5-40 Hz Butterworth band-pass filter were then designed, and zero-phase filtering was applied to avoid phase distortion. In addition, db5 wavelet decomposition and soft-threshold shrinkage were used to suppress nonstationary noise. Based on the detected R-peak sequence, the mean heart rate was 48.00 BPM, the mean RR interval was 1279.55 ms, SDNN was 228.20 ms, RMSSD was 362.06 ms, and the coefficient of variation was 17.83%. The results indicate bradycardia characteristics and substantial rhythm variability in the analyzed segment. This experiment demonstrates the engineering value of digital filtering, wavelet denoising, and automatic feature extraction in biomedical signal processing.
+
+**Keywords:** ECG; digital filtering; zero-phase filtering; wavelet denoising; R-peak detection; heart rate variability
 
 ## 1 引言
 
-生物医学信号处理是电子信息工程与临床医学交叉融合的重要研究方向。完整、稳定且低噪声的心电信号是分析心脏电生理活动、识别心律异常以及评估心血管系统状态的重要依据。由于心电信号幅值微弱、有效频带较窄，并且采集环境复杂，原始 ECG 数据往往混杂多种干扰成分。典型噪声包括由供电网络耦合产生的 50 Hz 工频干扰、由呼吸运动和电极接触状态变化引起的低频基线漂移，以及由骨骼肌活动和前端放大电路引入的高频随机噪声。
+### 1.1 课程实验的目的
 
-上述噪声会显著降低心电波形的可解释性。例如，低频漂移会改变 ST 段基准位置，高频肌电噪声可能掩盖 P 波和 T 波，工频干扰则会在全时段引入周期性振荡。若不进行有效预处理，后续 R 峰检测、RR 间期计算和 HRV 特征分析均可能产生偏差。因此，本实验围绕心电信号的频域分析、数字滤波、小波去噪和自动化特征提取展开，旨在建立从离散时间信号处理理论到临床生理信号工程应用的完整分析链条。
+生物医学信号处理是现代电子信息工程与临床医学交叉融合的重要技术方向。心电信号能够反映心肌细胞去极化与复极化过程，是评估心脏节律状态、判断心律失常和分析心血管系统功能的重要依据。然而，实际体表采集的 ECG 信号幅值微弱、有效频带较窄，容易受到外部电磁环境、受试者生理活动和采集电极状态变化的影响。因此，如何从复杂噪声背景中提取稳定、可靠的心电特征，是数字信号处理在医学工程领域中的典型应用问题。
 
-## 2 实验目的与技术要求
+本课程实验的目的主要包括以下三个方面。第一，将采样定理、离散傅里叶变换、数字滤波器设计和小波多尺度分析等理论方法应用于真实 ECG 数据处理，建立从抽象数学模型到具体物理信号的工程理解。第二，比较 IIR 滤波、FIR 滤波与小波去噪在心电信号净化中的特点，设计能够抑制工频干扰、高频噪声和低频基线漂移的处理系统。第三，在信号预处理基础上实现 R 峰自动检测，提取 RR 间期序列并计算 HRV 统计指标，从而完成对心电节律特征的定量分析。
 
-### 2.1 实验目的
+### 1.2 课程实验的要求
 
-本实验的主要目标如下：
+为保证实验结果具有较高的可靠性与可解释性，本实验在算法设计和结果分析方面提出如下要求。
 
-1. **实现理论与工程实践的结合。** 将采样定理、离散傅里叶变换、数字滤波器设计和多尺度小波分析等离散时间信号处理方法应用于真实心电数据，形成对生理信号频谱结构与噪声分布规律的工程认识。
-2. **构建系统化噪声抑制流程。** 分析并比较 IIR 滤波、FIR 滤波和小波去噪在 ECG 处理中的幅频特性、相频特性和保真能力，设计能够抑制工频干扰、高频噪声及低频基线漂移的信号净化方案。
-3. **完成心电生理特征量化提取。** 在去噪信号基础上复现 Pan-Tompkins R 峰检测思想，提取 RR 间期序列，计算 HRV 时域统计指标，并给出具有工程依据的生理状态分析。
+首先，滤波器参数应依据心电信号频谱特性和主要噪声分布规律确定。陷波器需要在充分抑制 50 Hz 工频干扰的同时控制带宽，避免过度削弱 QRS 复合波的有效高频成分；带通滤波器则应兼顾低频基线漂移去除与 R 波尖峰形态保留。
 
-### 2.2 技术要求
+其次，应严格控制相位失真。普通单向 IIR 滤波器具有非线性相位特性，可能使不同频率成分产生不同群延迟，导致 R 峰时间位置偏移。因此，本实验采用零相位双向滤波方法，以保持 ECG 各波形成分之间的真实时间关系。
 
-为保证处理结果的可靠性，实验应满足以下要求：
+再次，峰值检测算法应具有一定鲁棒性。针对低心率、基线起伏和潜在节律不齐等情况，R 峰检测过程应结合动态阈值和生理不应期约束，降低漏检与误检概率。
 
-1. **合理设定滤波器技术指标。** 结合 ECG 有效频谱范围与噪声分布特征，确定陷波器中心频率、品质因数、带通滤波器截止频率和阻带衰减要求，在噪声抑制与波形保真之间取得平衡。
-2. **严格控制相位失真。** 由于单向 IIR 滤波器具有非线性相位特性，可能引起 QRS 复合波时间位置偏移，因此需采用零相位双向滤波方法，保证 R 峰位置、RR 间期和 ST 段等时域特征的真实性。
-3. **提高病理状态下的检测稳定性。** R 峰检测算法应具有动态阈值调节能力，并结合生理不应期约束，降低基线漂移、低心率和节律不齐情况下的漏检与误检风险。
-4. **形成综合评价体系。** 分析内容应覆盖处理前后的时域波形、频域能量分布、去噪重构误差和 HRV 时域参数，输出规范图表和数据汇总结果。
+最后，实验应形成完整的评价体系，包括时域波形对比、频域噪声分析、滤波与小波重构效果比较、R 峰检测结果展示以及 HRV 指标统计分析。
 
-## 3 实验平台与数据来源
+### 1.3 实验平台 MATLAB
 
-### 3.1 实验平台
+本实验采用 MATLAB R2026a 作为主要仿真与分析平台。MATLAB 具有高效的矩阵运算能力、成熟的信号处理函数库和便捷的可视化工具，适合完成复杂数字信号处理算法的快速验证。
 
-本实验采用 MATLAB R2026a 作为主要仿真与开发平台。MATLAB 具备高效的矩阵运算能力、成熟的信号处理函数库以及便捷的数据可视化功能，适合完成数字信号处理算法原型验证。
+实验主要使用 Signal Processing Toolbox 和 Wavelet Toolbox。Signal Processing Toolbox 用于快速傅里叶变换、巴特沃斯滤波器设计、IIR 陷波器设计、零相位双向滤波和峰值检测，涉及函数包括 `fft`、`butter`、`iirnotch`、`filtfilt` 和 `findpeaks`。Wavelet Toolbox 用于离散小波分解、阈值收缩与信号重构，涉及函数包括 `wavedec`、`wthresh` 和 `waverec`。
 
-实验主要依赖以下工具箱：
+## 2 实验方法及其实现
 
-- **Signal Processing Toolbox。** 用于 FFT 频谱分析、巴特沃斯滤波器设计、IIR 陷波器设计、零相位双向滤波以及峰值检测。涉及的核心函数包括 `fft`、`butter`、`iirnotch`、`filtfilt` 和 `findpeaks`。
-- **Wavelet Toolbox。** 用于一维离散小波分解、阈值收缩与信号重构。涉及的核心函数包括 `wavedec`、`wthresh` 和 `waverec`。
+### 2.1 实验数据
 
-### 3.2 实验数据
+本实验选用的数据来自德国联邦物理技术研究所 PTB Diagnostic ECG Database。该数据库包含高质量临床真实心电记录，适合作为心电信号处理算法验证的数据来源。
 
-实验数据来源于德国联邦物理技术研究所 PTB Diagnostic ECG Database。该数据库包含高质量临床心电记录，适合作为心电信号处理与算法验证的基准数据。
-
-本实验处理的 ECG 序列由 MATLAB 图形结构文件（`.fig`）中的隐式数值矩阵提取，采样频率设定为
+实验提取的 ECG 序列来自 MATLAB 图形结构文件中的隐式数值矩阵。原始信号采样频率设为
 
 $$
 f_s = 1000\ \text{Hz}
@@ -64,29 +60,23 @@ $$
 f_s \ge 2f_{\max}
 $$
 
-正常及多数病理心电信号的主要有效频率成分通常集中在 100 Hz 以下，因此 1000 Hz 的采样率能够充分避免频谱混叠，并为 R 峰定位和 RR 间期计算提供 1 ms 级时间分辨率。
+正常与多数病理心电信号的有效高频成分通常集中在 100 Hz 以下，因此 1000 Hz 采样率能够有效避免频谱混叠，并为 R 峰定位和 RR 间期计算提供 1 ms 级时间分辨率。
 
-## 4 心电信号频谱与噪声分析
+### 2.2 心电信号的频谱和噪音分析
 
-为分析原始 ECG 波形中噪声成分的频率分布，实验采用离散傅里叶变换进行功率谱密度估计。对于长度为 \(N\) 的离散序列 \(x[n]\)，其周期图功率谱密度可表示为
+为了分析原始 ECG 信号中的噪声来源，实验采用离散傅里叶变换进行功率谱密度估计。对于长度为 \(N\) 的离散序列 \(x[n]\)，周期图功率谱密度可表示为
 
 $$
 P(f)=\frac{1}{Nf_s}\left|\sum_{n=0}^{N-1}x[n]e^{-j2\pi fn/f_s}\right|^2
 $$
 
-通过对原始信号进行 FFT 并映射到对数坐标后，可观察到以下典型噪声特征：
+频谱分析表明，原始信号中主要存在三类噪声。第一类为 50 Hz 工频干扰，其频谱表现为 50 Hz 附近尖锐谱峰，主要由供电网络电磁耦合和导联线感应引起。第二类为低频基线漂移，能量主要集中于 0.5 Hz 以下，来源包括呼吸运动、电极接触状态变化和半电池电位波动。第三类为高频随机噪声，主要由肌电活动、前端放大器热噪声和采集环境扰动产生。
 
-1. **50 Hz 工频干扰。** 在 50 Hz 处存在尖锐谱峰，说明采集过程中受到供电网络电磁耦合影响。该干扰通常表现为叠加在 ECG 上的稳定正弦振荡。
-2. **低频基线漂移。** 在 0.5 Hz 以下存在明显能量积聚，主要来源于呼吸运动、电极与皮肤接触状态变化以及半电池电位缓慢波动。
-3. **高频随机噪声。** 在较高频段存在连续背景能量，主要由肌电干扰、前端电路热噪声及采集环境随机扰动引起。
+> 图 1 原始心电信号功率谱密度图
 
-> 图 1 建议展示原始心电信号功率谱密度曲线，并突出 50 Hz 工频谱峰和低频基线漂移能量集中区域。
+### 2.3 IIR 和 FIR 滤波器技术指标的确定
 
-## 5 数字滤波器设计与零相位滤波
-
-### 5.1 陷波滤波器设计
-
-针对 50 Hz 工频干扰，实验采用窄带 IIR 陷波器。陷波器中心频率设为
+针对 50 Hz 工频干扰，实验设计窄带陷波器。陷波器中心频率设为
 
 $$
 f_0 = 50\ \text{Hz}
@@ -98,113 +88,81 @@ $$
 \omega_0 = \frac{2\pi f_0}{f_s}=0.1\pi\ \text{rad/sample}
 $$
 
-品质因数设为 \(Q=35\)。根据品质因数与 -3 dB 带宽之间的关系，
+品质因数设为 \(Q=35\)。根据品质因数与 -3 dB 带宽的关系，
 
 $$
-\Delta f = \frac{f_0}{Q}\approx 1.43\ \text{Hz}
+\Delta f=\frac{f_0}{Q}\approx 1.43\ \text{Hz}
 $$
 
-该设计能够集中抑制约 49.3-50.7 Hz 范围内的工频能量，尽量减少对 QRS 复合波中邻近频率有效成分的影响。
+该设置能够集中抑制约 49.3-50.7 Hz 范围内的工频能量，同时尽量减少对邻近有效心电成分的影响。
 
-### 5.2 带通滤波器设计
+对于带通滤波器，实验设定通带范围为 0.5-40 Hz。0.5 Hz 高通边界用于抑制呼吸和电极漂移引起的基线起伏；40 Hz 低通边界用于削弱肌电噪声，同时保留 QRS 复合波的主要频率成分。
 
-为同时抑制低频基线漂移和高频噪声，实验采用三阶巴特沃斯 IIR 带通滤波器，通带范围设为 0.5-40 Hz。其中，0.5 Hz 高通边界可有效削弱呼吸及电极漂移引起的低频波动；40 Hz 低通边界可抑制肌电噪声，同时保留 R 波尖峰和 QRS 复合波的主要频率成分。
+### 2.4 IIR 和 FIR 滤波器设计
 
-巴特沃斯滤波器具有通带最大平坦特性，其模拟原型幅度平方响应为
+FIR 滤波器具有严格线性相位的优点，但在低截止频率和较窄过渡带条件下通常需要较高阶数，计算量和延迟较大。IIR 滤波器利用反馈结构，能够以较低阶数获得较陡峭的幅频响应，适合本实验的预处理需求。
+
+本实验采用三阶巴特沃斯 IIR 带通滤波器。巴特沃斯滤波器具有通带最大平坦特性，其幅度平方响应为
 
 $$
 |H(j\Omega)|^2=\frac{1}{1+\left(\frac{\Omega}{\Omega_c}\right)^{2N}}
 $$
 
-经过双线性变换后，可得到离散系统传递函数
+通过双线性变换得到离散系统传递函数
 
 $$
 H(z)=\frac{\sum_{k=0}^{L}b_kz^{-k}}{1+\sum_{k=1}^{L}a_kz^{-k}}
 $$
 
-其中 \(b_k\) 和 \(a_k\) 分别为滤波器分子与分母系数。
+其中，\(b_k\) 和 \(a_k\) 分别为滤波器分子与分母系数。MATLAB 中可通过 `butter` 函数完成滤波器系数求解。
 
-### 5.3 零相位双向滤波
+### 2.5 基于 IIR 和 FIR 心电信号滤波
 
-普通单向 IIR 滤波器虽然阶数低、幅频特性良好，但其非线性相位可能导致不同频率成分产生不同群延迟。对于 ECG 信号而言，这种时间偏移会影响 R 峰定位、RR 间期计算以及 ST 段形态分析。
+单向 IIR 滤波器虽然幅频特性良好，但其非线性相位可能导致不同频率成分出现不同时间延迟。对于 ECG 信号而言，这种延迟会影响 QRS 复合波形态、R 峰定位和 RR 间期计算。
 
-实验采用 MATLAB 的 `filtfilt` 函数实现前向-反向双向滤波。设前向滤波器频率响应为 \(H(e^{j\omega})\)，经过正向滤波、时间反转、反向滤波和再次反转后，等效频率响应为
+实验采用 `filtfilt` 函数进行前向-反向零相位滤波。设单次滤波器频率响应为 \(H(e^{j\omega})\)，双向滤波后的等效频率响应为
 
 $$
 H_{\text{eff}}(e^{j\omega})=H(e^{j\omega})H^\ast(e^{j\omega})=|H(e^{j\omega})|^2
 $$
 
-因此，等效系统相位为零，能够避免由滤波器相位特性引起的波形时间偏移。同时，由于幅度响应被平方，阻带衰减效果进一步增强。
+该方法能够抵消相位延迟，使等效系统相位为零，同时进一步增强阻带衰减效果。经陷波和带通滤波后，原始 ECG 信号中的工频周期振荡、高频毛刺和低频基线漂移均得到有效抑制。
 
-> 图 2 建议展示原始信号与陷波、带通双向滤波后信号的时域对比，重点呈现基线校正效果和 QRS 峰值位置保持情况。
+> 图 2 原始信号与零相位滤波后信号时域对比图
 
-## 6 小波去噪方法
+### 2.6 心电信号峰值检测和特征提取
 
-传统频域滤波方法通常假设信号与噪声在频带上可以清晰分离。然而，心电信号具有非平稳特性，QRS 波群的瞬态高频分量可能与肌电噪声发生频谱重叠，低频 T 波成分也可能与基线漂移存在交叉。因此，固定频带滤波在某些情况下可能造成有效波形成分削弱。
+在滤波预处理基础上，实验参考 Pan-Tompkins 算法思想进行 R 峰检测。该算法通过微分、平方、移动窗口积分和自适应阈值筛选突出 QRS 复合波特征。
 
-小波变换能够同时提供时间和频率局部化能力，更适合分析非平稳生物医学信号。连续小波变换定义为
-
-$$
-W_x(a,b)=\frac{1}{\sqrt{a}}\int_{-\infty}^{\infty}x(t)\psi^\ast\left(\frac{t-b}{a}\right)\,dt
-$$
-
-其中 \(a\) 为尺度因子，\(b\) 为平移因子，\(\psi(t)\) 为母小波。本实验采用 db5 小波进行八层离散小波分解。db5 小波具有紧支撑和较好的形态匹配能力，适合刻画 QRS 复合波的快速变化特征。
-
-在八层分解后，极低频基线漂移主要集中于最高层近似分量 \(A_8\)，实验通过置零或抑制该分量实现基线漂移去除。对于高频细节分量 \(D_1\) 至 \(D_4\)，采用软阈值收缩进行降噪：
-
-$$
-\hat{w}=\operatorname{sgn}(w)\max(|w|-\lambda,0)
-$$
-
-与硬阈值相比，软阈值能够减少突变截断引起的局部振荡和伪影。最终通过逆离散小波变换重构得到去噪信号。实验测得小波去噪重构均方误差为
-
-$$
-\text{MSE}=0.000046
-$$
-
-说明小波方法在抑制非平稳噪声的同时具有较好的波形保真能力。
-
-> 图 3 建议展示原始信号、小波重构信号和残差噪声分量的对比。
-
-## 7 R 峰检测与 HRV 特征提取
-
-### 7.1 Pan-Tompkins 检测流程
-
-滤波后的 ECG 信号进入 R 峰检测模块。实验参考 Pan-Tompkins 算法思想，通过微分、平方、移动窗口积分和自适应峰值筛选实现 QRS 复合波增强。
-
-首先，采用五点微分算子突出 QRS 波群的斜率特征：
+首先，采用五点微分算子增强 QRS 波群的斜率信息：
 
 $$
 y_d[n]=\frac{1}{8}\left(2x_f[n]+x_f[n-1]-x_f[n-3]-2x_f[n-4]\right)
 $$
 
-随后，对微分结果进行逐点平方：
+然后，对微分结果进行平方运算：
 
 $$
 y_s[n]=(y_d[n])^2
 $$
 
-平方运算能够统一信号极性，并增强高斜率、大幅度的 R 波成分。之后，采用移动窗口积分提取 QRS 能量包络：
+平方运算能够统一信号极性并增强大斜率成分。随后进行移动窗口积分：
 
 $$
 y_i[n]=\frac{1}{W}\sum_{k=0}^{W-1}y_s[n-k]
 $$
 
-结合 1000 Hz 采样率，窗口宽度取 \(W=150\) 个采样点，对应 150 ms，能够覆盖典型 QRS 复合波持续时间。
+在 1000 Hz 采样率下，实验取 \(W=150\) 个采样点，对应 150 ms，基本覆盖典型 QRS 复合波持续时间。最后，通过动态阈值和最小峰间距约束筛选 R 峰。相邻候选峰最小间隔设置为 0.6 s，以减少同一 QRS 波群重复检测。
 
-在峰值筛选阶段，算法结合动态幅值阈值和生理不应期约束。相邻候选峰的最小间隔设置为 0.6 s，可有效降低同一 QRS 波群被重复检测的概率，并适应低心率或节律不齐数据中的 R 峰分布。
+> 图 3 Pan-Tompkins 能量包络与 R 峰检测结果图
 
-> 图 4 建议展示 Pan-Tompkins 能量包络曲线及最终识别出的 R 峰位置。
-
-### 7.2 RR 间期与 HRV 指标
-
-设检测到的 R 峰时间序列为 \(t_R\)，则 RR 间期序列定义为
+设检测到的 R 峰时间序列为 \(t_R\)，则 RR 间期定义为
 
 $$
 RR_i=t_R(i+1)-t_R(i)
 $$
 
-本实验在目标数据段中稳定提取 11 个有效 RR 间期。基于该序列计算得到的主要时域 HRV 指标如下：
+本实验得到 11 个有效 RR 间期，并计算主要 HRV 时域指标，如表 1 所示。
 
 | 指标 | 数值 | 生理含义 |
 | --- | ---: | --- |
@@ -232,27 +190,37 @@ $$
 \text{CV}=\frac{\text{SDNN}}{\overline{RR}}\times100\%
 $$
 
-从结果看，该 ECG 片段平均心率为 48.00 BPM，低于静息成人常见的 60-100 BPM 参考范围，表现出心动过缓特征。同时，SDNN、RMSSD 和 CV 均处于较高水平，说明 RR 间期波动显著，节律规整性较差，提示可能存在心律不齐倾向。需要说明的是，本实验分析基于有限长度数据片段，相关结论可作为工程辅助判断，正式临床诊断仍需结合多导联心电图、病史及专业医师判读。
+计算结果表明，该 ECG 片段平均心率为 48.00 BPM，低于静息成人常见参考范围；同时 SDNN、RMSSD 和 CV 均较高，说明 RR 间期波动明显，节律规整性较差。
 
-## 8 IIR 滤波与小波去噪结果比较
+### 2.7 分析与比较
 
-IIR 滤波方法本质上是在频域构造固定选频系统，适合处理频率位置明确的噪声，例如 50 Hz 工频干扰和宽带高频噪声。其优点是阶数低、计算效率高、实现简洁；结合 `filtfilt` 后还可避免相位延迟问题。然而，由于 ECG 的有效成分与噪声在部分频段存在重叠，单纯依赖固定频带滤波可能削弱 R 波尖峰或影响局部形态细节。
+IIR 零相位滤波适合处理频率位置明确的噪声，例如工频干扰、低频漂移和较宽频带的高频噪声。其优点是结构简单、计算效率高、滤波效果稳定；结合双向滤波后，还可以消除相位延迟。然而，由于 ECG 信号的有效成分与噪声在部分频段存在重叠，固定频带滤波可能对 R 波尖峰和局部波形细节产生一定削弱。
 
-小波去噪通过多尺度分解将信号映射到不同时间-频率尺度，在处理非平稳噪声时更具灵活性。实验结果显示，小波软阈值方法能够有效去除高频毛刺和低频漂移，同时较好保留 R 波幅值和斜率信息。与 IIR 带通滤波相比，小波方法在形态保真方面更具优势，但其参数选择依赖母小波类型、分解层数和阈值策略，工程实现复杂度相对更高。
+小波去噪能够从多尺度角度分析非平稳信号。实验采用 db5 小波进行八层分解，低频基线漂移主要集中在最高层近似分量，高频随机噪声主要分布于若干细节分量中。对高频细节系数进行软阈值收缩：
 
-综合而言，IIR 零相位滤波适合作为 ECG 标准预处理流程，用于快速抑制主要噪声；小波去噪适合在高噪声、非平稳或对波形细节保真要求较高的场景中进一步优化信号质量。
+$$
+\hat{w}=\operatorname{sgn}(w)\max(|w|-\lambda,0)
+$$
 
-## 9 结论
+再通过逆小波变换重构信号。实验测得小波重构均方误差为
 
-本实验围绕心电信号去噪与特征提取建立了较完整的数字信号处理流程。首先，通过 FFT 频谱分析识别出原始 ECG 中的 50 Hz 工频干扰、低频基线漂移和高频随机噪声。随后，设计了 50 Hz 窄带陷波器和 0.5-40 Hz 三阶巴特沃斯带通滤波器，并采用零相位双向滤波技术有效避免了 IIR 滤波引起的时间偏移。进一步地，通过 db5 小波多尺度分解与软阈值收缩实现了非平稳噪声抑制，重构 MSE 达到 0.000046，体现出较好的降噪保真效果。
+$$
+\text{MSE}=\frac{1}{N}\sum_{n=0}^{N-1}\left(x[n]-\hat{x}[n]\right)^2=0.000046
+$$
 
-在特征提取方面，实验基于 Pan-Tompkins 算法思想完成了 R 峰自动检测，并由 RR 间期序列计算得到多项 HRV 时域指标。结果显示，平均心率为 48.00 BPM，平均 RR 间期为 1279.55 ms，SDNN 为 228.20 ms，RMSSD 为 362.06 ms，CV 为 17.83%。这些指标共同表明该信号片段存在明显心动过缓特征，并伴随较高的节律变异性。
+结果说明，小波去噪在抑制非平稳噪声的同时能够较好保持 R 波幅值与斜率特征。综合比较可知，IIR 零相位滤波适合作为标准预处理方法，小波去噪则适用于对波形细节保真要求更高的场景。
 
-总体来看，本实验验证了数字滤波、小波分析和自动化峰值检测算法在生物医学信号处理中的有效性。通过将离散时间信号处理理论应用于真实心电数据分析，可以实现从噪声抑制、波形重构到生理参数量化的完整工程闭环，为后续开展自适应滤波、智能诊断和多导联 ECG 模式识别研究奠定基础。
+> 图 4 多尺度小波去噪重构对比图
 
-> 图 5 建议展示实验综合结果界面，包括滤波前后波形、R 峰标记、RR 间期序列和 HRV 指标汇总。
+## 3 结束语
 
-## 参考文献
+本实验围绕心电信号去噪、R 峰检测和 HRV 特征提取构建了完整的数字信号处理流程。通过频谱分析，实验明确识别了原始信号中的 50 Hz 工频干扰、低频基线漂移和高频随机噪声；通过陷波器、巴特沃斯带通滤波器和零相位双向滤波，有效提升了心电信号质量；通过小波多尺度分析与软阈值收缩，进一步验证了非平稳噪声抑制方法在 ECG 处理中的优势。
+
+在特征提取方面，实验基于 Pan-Tompkins 算法思想实现了 R 峰自动检测，并由 RR 间期序列计算 HRV 时域指标。结果显示，该信号片段平均心率为 48.00 BPM，平均 RR 间期为 1279.55 ms，SDNN 为 228.20 ms，RMSSD 为 362.06 ms，CV 为 17.83%。这些结果提示该片段具有心动过缓特征，并伴随明显节律变异。需要说明的是，本实验结论主要用于课程实验和工程分析，正式临床判断仍需结合多导联心电图、病史资料及专业医师诊断。
+
+总体而言，本实验体现了数字信号处理理论在生物医学信号分析中的实际价值，为后续开展自适应滤波、多导联 ECG 分析和智能辅助诊断研究奠定了基础。
+
+## 4 参考文献
 
 [1] 高西全，丁玉美. 数字信号处理（第四版）. 西安电子科技大学出版社.
 
@@ -267,3 +235,47 @@ IIR 滤波方法本质上是在频域构造固定选频系统，适合处理频�
 [6] MathWorks. Wavelet Toolbox User's Guide. MathWorks Documentation.
 
 [7] Goldberger A L, Amaral L A N, Glass L, et al. PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 2000, 101(23): e215-e220.
+
+## 5 附录
+
+### 附录 A MATLAB 核心处理流程
+
+```matlab
+fs = 1000;
+f0 = 50;
+Q = 35;
+
+wo = f0 / (fs / 2);
+bw = wo / Q;
+[bn, an] = iirnotch(wo, bw);
+
+[bb, ab] = butter(3, [0.5 40] / (fs / 2), 'bandpass');
+ecg_notch = filtfilt(bn, an, ecg_raw);
+ecg_filt = filtfilt(bb, ab, ecg_notch);
+
+window = round(0.150 * fs);
+diff_sig = filter([2 1 0 -1 -2] / 8, 1, ecg_filt);
+square_sig = diff_sig .^ 2;
+integral_sig = movmean(square_sig, window);
+
+[~, locs] = findpeaks(integral_sig, ...
+    'MinPeakDistance', round(0.6 * fs), ...
+    'MinPeakHeight', mean(integral_sig));
+
+r_time = locs / fs;
+rr = diff(r_time);
+hr = 60 / mean(rr);
+sdnn = std(rr * 1000);
+rmssd = sqrt(mean(diff(rr * 1000).^2));
+cv = sdnn / mean(rr * 1000) * 100;
+```
+
+### 附录 B 建议插入图表
+
+图 1 原始心电信号功率谱密度图。
+
+图 2 原始信号与零相位滤波后信号时域对比图。
+
+图 3 Pan-Tompkins 能量包络与 R 峰检测结果图。
+
+图 4 多尺度小波去噪重构对比图。
